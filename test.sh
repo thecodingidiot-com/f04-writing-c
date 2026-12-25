@@ -83,8 +83,8 @@ check_hello() {
         fail "$label" "hello.c not found"
         return
     fi
-    if ! gcc -Wall -Wextra hello.c -o _hello 2>/dev/null; then
-        fail "$label" "hello.c did not compile — run: gcc -Wall -Wextra hello.c -o hello"
+    if ! gcc -Wall -Wextra -Werror hello.c -o _hello 2>/dev/null; then
+        fail "$label" "hello.c did not compile without warnings — run: gcc -Wall -Wextra hello.c -o hello"
         return
     fi
     local output
@@ -103,8 +103,8 @@ check_calculator() {
         fail "$label" "calculator.c not found"
         return
     fi
-    if ! gcc -Wall -Wextra calculator.c -o _calculator 2>/dev/null; then
-        fail "$label" "calculator.c did not compile — run: gcc -Wall -Wextra calculator.c -o calculator"
+    if ! gcc -Wall -Wextra -Werror calculator.c -o _calculator 2>/dev/null; then
+        fail "$label" "calculator.c did not compile without warnings — run: gcc -Wall -Wextra calculator.c -o calculator"
         return
     fi
     local errors=0
@@ -159,8 +159,8 @@ check_words() {
         fail "$label" "words.c not found"
         return
     fi
-    if ! gcc -Wall -Wextra words.c -o _words 2>/dev/null; then
-        fail "$label" "words.c did not compile — run: gcc -Wall -Wextra words.c -o words"
+    if ! gcc -Wall -Wextra -Werror words.c -o _words 2>/dev/null; then
+        fail "$label" "words.c did not compile without warnings — run: gcc -Wall -Wextra words.c -o words"
         return
     fi
     local errors=0
@@ -205,11 +205,11 @@ check_guess() {
         fail "$label" "guess.c not found"
         return
     fi
-    if gcc -Wall -Wextra guess.c -o _guess 2>/dev/null; then
+    if gcc -Wall -Wextra -Werror guess.c -o _guess 2>/dev/null; then
         rm -f _guess
         pass "$label (game is interactive — play it yourself)"
     else
-        fail "$label" "guess.c did not compile — run: gcc -Wall -Wextra guess.c -o guess"
+        fail "$label" "guess.c did not compile without warnings — run: gcc -Wall -Wextra guess.c -o guess"
     fi
 }
 
@@ -234,7 +234,9 @@ Copy this script into your f04-practice directory and run it from there:
 
 ── What the tester checks ───────────────────────────────────────────────────
 
-  1. hello.c compiles with -Wall -Wextra and prints a greeting.
+  Every program must compile with -Wall -Wextra without a warning.
+
+  1. hello.c compiles and prints a greeting.
   2. calculator.c compiles and produces correct output for +, -, *, /,
      division by zero, and an unknown operator.
   3. words.c compiles and correctly counts words for several inputs.

@@ -36,7 +36,9 @@ The tester prints `PASS` or `FAIL` with a short explanation for each check.
 
 ## What the tester checks
 
-1. `hello.c` compiles with `-Wall -Wextra` and prints a greeting.
+Every program must compile with `-Wall -Wextra` without a warning.
+
+1. `hello.c` compiles and prints a greeting.
 2. `calculator.c` compiles and produces correct output for `+`, `-`, `*`, `/`, division by zero, and an unknown operator.
 3. `words.c` compiles and correctly counts words and characters for several inputs.
 4. `guess.c` compiles cleanly. The game is interactive — play it yourself.
