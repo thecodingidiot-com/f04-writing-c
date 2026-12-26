@@ -45,8 +45,8 @@ celebrate() {
     echo ""
     echo "════════════════════════════════════════════"
     echo ""
-    echo "Crash Bandicoot. Two developers. One house."
-    echo "The same language you just used."
+    echo "Naughty Dog began as two developers."
+    echo "The PlayStation's SDK spoke the language you just used."
     echo ""
     echo "════════════════════════════════════════════"
 }
